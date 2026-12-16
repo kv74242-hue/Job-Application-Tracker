@@ -1,7 +1,6 @@
 import { Link,useNavigate, useParams } from 'react-router-dom';
 import { useState } from "react";
 const editForm = {
-    Id : '', 
     company: '',
     role: '',
     status: 'applied',
@@ -26,7 +25,7 @@ function formatAppliedDate(value) {
     const year = date.getFullYear()
     const month = String(date.getMonth() + 1).padStart(2, '0')
     const day = String(date.getDate()).padStart(2, '0')
-    return `${day}-${month}-${year}`
+    return `${year}-${month}-${day}`
 }
 
 
@@ -52,7 +51,6 @@ function ApplicationDetailPage({ applications, onUpdate, onDelete }) {
     function handleStartEdit() {
         setIsEditing(true)
         setForm({
-            Id : Date.now(),
             company: application.company ?? '',
             role: application.role ?? '',
             status: application.status ?? 'applied',
@@ -82,14 +80,21 @@ function ApplicationDetailPage({ applications, onUpdate, onDelete }) {
 
         onUpdate(application.id, {
             ...form,
-            company: form.company.trim(),
-            role: form.role.trim()
+            company,
+            role,
+            salary: form.salary.trim(),
+            jobUrl: form.jobUrl.trim(),
+            notes: form.notes.trim()
         })
         setError('')
         setIsEditing(false)
     }
 
     const handleDelete = () => {
+        if (!window.confirm('Are you sure you want to delete this application?')) {
+            return
+        }
+
         onDelete(application.id)
         navigate('/')
     }
@@ -126,8 +131,8 @@ function ApplicationDetailPage({ applications, onUpdate, onDelete }) {
                             onChange={handleChange}
                         >
                             <option value='applied'>Applied</option>
-                            <option value='offer'>Offer</option>
                             <option value='interview'>Interview</option>
+                            <option value='offer'>Offer</option>
                             <option value='rejected'>Rejected</option>
                         </select>
                     </label>
@@ -137,6 +142,35 @@ function ApplicationDetailPage({ applications, onUpdate, onDelete }) {
                             type="date"
                             name="appliedDate"
                             value={form.appliedDate}
+                            onChange={handleChange}
+                        />
+                    </label>
+                    <label>
+                        Salary
+                        <input
+                            type="text"
+                            name="salary"
+                            placeholder="Salary..."
+                            value={form.salary}
+                            onChange={handleChange}
+                        />
+                    </label>
+                    <label>
+                        Job URL
+                        <input
+                            type="url"
+                            name="jobUrl"
+                            placeholder="https://..."
+                            value={form.jobUrl}
+                            onChange={handleChange}
+                        />
+                    </label>
+                    <label>
+                        Notes
+                        <textarea
+                            name="notes"
+                            placeholder="Notes..."
+                            value={form.notes}
                             onChange={handleChange}
                         />
                     </label>
@@ -155,7 +189,7 @@ function ApplicationDetailPage({ applications, onUpdate, onDelete }) {
             <p>Status : {application.status}</p>
             <p>Applied Date : {formatAppliedDate(application.appliedDate)}</p>
             <p>Salary : {application.salary}</p>
-            Link : <a href={application.jobUrl} target='_blank' rel='noopener noreferrer'/>
+            Link : <a href={application.jobUrl} target='_blank' rel='noopener noreferrer'></a>
             <p>Notes : {application.notes}</p>
             <button type="button" onClick={handleStartEdit}>Edit</button>
             <button type="button" onClick={handleDelete}>Delete</button>

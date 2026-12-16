@@ -188,9 +188,9 @@ function ApplicationDetailPage({ applications, onUpdate, onDelete }) {
             <p>Role : {application.role}</p>
             <p>Status : {application.status}</p>
             <p>Applied Date : {formatAppliedDate(application.appliedDate)}</p>
-            <p>Salary : {application.salary}</p>
-            Link : <a href={application.jobUrl} target='_blank' rel='noopener noreferrer'></a>
-            <p>Notes : {application.notes}</p>
+            {application.salary && <p>Salary : {application.salary}</p> }
+            {application.jobUrl && <a href={application.jobUrl} target='_blank' rel='noopener noreferrer'>LInk : {application.jobUrl}</a>}
+            {application.notes &&<p>Notes : {application.notes}</p>}
             <button type="button" onClick={handleStartEdit}>Edit</button>
             <button type="button" onClick={handleDelete}>Delete</button>
         </div>

@@ -6,10 +6,8 @@ A responsive, dark-themed React application for tracking job applications across
 
 ## Screenshots
 
-<!-- Upload screenshots to an assets/ folder and uncomment below
 ![Dashboard](./assets/dashboard.png)
 ![Application Detail](./assets/detail.png)
--->
 
 ## Features
 

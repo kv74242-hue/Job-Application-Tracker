@@ -1,26 +1,28 @@
-import { useState } from "react"
+import { useState, type ChangeEvent, type FormEvent } from "react"
 import { useNavigate } from "react-router-dom"
-const initialform = {
-    company: '',
-    role: '',
-    status: 'applied',
-    appliedDate: '',
-    salary: '',
-    jobUrl: '',
-    notes: ''
+import type { AddApplicationsPageProps, Application } from "../ApplicationProps"
+const initialForm: Omit<Application, 'id'> = {
+    company: "",
+    role: "",
+    status: "applied",
+    appliedDate: "",
+    salary: "",
+    jobUrl: "",
+    notes: ""
 }
-function AddApplication({ onAddApplications }) {
-    const [form, setForm] = useState(initialform)
+
+function AddApplication({ onAddApplications }: AddApplicationsPageProps) {
+    const [form, setForm] = useState(initialForm)
     const [error, setError] = useState('')
     const navigate = useNavigate()
 
-    function handleChange(event) {
+    function handleChange(event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
         const { name, value } = event.target
         setForm((current) => ({ ...current, [name]: value }))
         setError('')
     }
 
-    function handleSubmit(event) {
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
         if (!form.company.trim() || !form.role.trim()) {
             setError('Valid Company and Role are required')

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-
-function DashboardPage({ applications }) {
+import type { DashboardPageProps } from "../ApplicationProps"
+function DashboardPage({ applications }: DashboardPageProps) {
     const [searchText, setSearchText] = useState('')
     const [selectedStatus, setSelectedStatus] = useState('All')
     const query = searchText.trim().toLowerCase()

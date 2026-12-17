@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
-import AddApplication from './pages/AddApplication.jsx'
+import AddApplication from './pages/AddApplication.tsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import ApplicationDetailPage from './pages/ApplicationDetailPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'

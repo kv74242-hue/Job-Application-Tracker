@@ -30,7 +30,7 @@ function formatAppliedDate(value) {
 
 
 
-function ApplicationDetailPage({ applications, onUpdate, onDelete }) {
+function ApplicationDetailPage({ applications, onUpdate, updateError, onDelete }) {
     const { id } = useParams()
     const navigate = useNavigate()
     const application = applications.find((app) => app.id === id)
@@ -69,7 +69,7 @@ function ApplicationDetailPage({ applications, onUpdate, onDelete }) {
     }
 
 
-    const handleUpdate = (event) => {
+    const handleUpdate = async (event) => {
         event.preventDefault()
         const company = form.company.trim()
         const role = form.role.trim()
@@ -78,16 +78,20 @@ function ApplicationDetailPage({ applications, onUpdate, onDelete }) {
             return
         }
 
-        onUpdate(application.id, {
-            ...form,
-            company,
-            role,
-            salary: form.salary.trim(),
-            jobUrl: form.jobUrl.trim(),
-            notes: form.notes.trim()
-        })
-        setError('')
-        setIsEditing(false)
+        try {
+            await onUpdate(application.id, {
+                ...form,
+                company,
+                role,
+                salary: form.salary.trim(),
+                jobUrl: form.jobUrl.trim(),
+                notes: form.notes.trim()
+            })
+            setError('')
+            setIsEditing(false)
+        } catch {
+            setError('')
+        }
     }
 
     const handleDelete = () => {
@@ -175,6 +179,7 @@ function ApplicationDetailPage({ applications, onUpdate, onDelete }) {
                         />
                     </label>
                     {error && <p role="alert" style={{color:'red'}}>{error}</p>}
+                    {updateError && <p role="alert" style={{color:'red'}}>{updateError}</p>}
                     <button type="submit">Update</button>
                     <button type="button" onClick={() => setIsEditing(false)}>Cancel</button>
                 </form>

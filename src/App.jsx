@@ -5,17 +5,26 @@ import DashboardPage from './pages/DashboardPage.jsx'
 import ApplicationDetailPage from './pages/ApplicationDetailPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import useLocalStorage from './hooks/useLocalStorage.js'
+import { useState } from 'react'
+import { updateApplication } from './api/applications.js'
+
 function App() {
   const [applications, setApplications] = useLocalStorage('job-applications', [])
+  const [error, setError] = useState(null)
+
   const onAddApplication = (newApp) => {
     setApplications((prev) => [...prev, newApp])
   }
 
-  const updateApplication = (id, updatedFields) => {
-    setApplications((prev) =>
-      prev.map((item) => item.id === id ?
-        { ...item, ...updatedFields }
-        : item))
+  const handleUpdateApplication = async (id, updatedFields) => {
+    setError(null)
+    try {
+      const updatedApp = await updateApplication(id, updatedFields)
+      setApplications((prev) =>
+        prev.map((item) => item.id === id ? updatedApp : item))
+    } catch (err) {
+      setError(`Error : ${err.message}`)
+    }
   }
 
   const deleteApplication = (id) => {
@@ -30,7 +39,8 @@ function App() {
           <Route path='/add' element={<AddApplication onAddApplications={onAddApplication} />} />
           <Route path='/applications/:id' element={<ApplicationDetailPage
             applications={applications}
-            onUpdate={updateApplication}
+            onUpdate={handleUpdateApplication}
+            updateError={error}
             onDelete={deleteApplication} />} />
           <Route path='*' element={<NotFoundPage />} />
         </Route>

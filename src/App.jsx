@@ -4,14 +4,19 @@ import AddApplication from './pages/AddApplication.tsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import ApplicationDetailPage from './pages/ApplicationDetailPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
-import useLocalStorage from './hooks/useLocalStorage.js'
-import { useState } from 'react'
+import { useState,useEffect } from 'react'
 import { updateApplication } from './api/applications.js'
-
+import {getApplications,createApplications,updateApplications,deleteApplications} from './api/applications.js'
 function App() {
-  const [applications, setApplications] = useLocalStorage('job-applications', [])
+  const [applications, setApplications] = useState([])
+  const [isLoading,setIsLoading] = useState(true)
   const [error, setError] = useState(null)
 
+  useEffect(()=> {
+       try{
+      
+    } catch(err) {}
+  },[])
   const onAddApplication = (newApp) => {
     setApplications((prev) => [...prev, newApp])
   }

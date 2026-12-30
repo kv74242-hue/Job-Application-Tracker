@@ -62,11 +62,11 @@ function App() {
       <Routes>
         <Route path='/'
           element={<Layout />}>
-          <Route index 
-          element=
-          {<DashboardPage applications={applications}
-                          isLoading={isLoading}
-                          error={error} />} />
+          <Route index
+            element=
+            {<DashboardPage applications={applications}
+              isLoading={isLoading}
+              error={error} />} />
           <Route path='/add' element={<AddApplication onAddApplications={handleCreateApplications} />} />
           <Route path='/applications/:id' element={<ApplicationDetailPage
             applications={applications}

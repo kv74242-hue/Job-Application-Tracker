@@ -1,13 +1,19 @@
 import { useState, type ChangeEvent, type FormEvent } from "react"
 import { useNavigate } from "react-router-dom"
-import type { AddApplicationsPageProps, Application } from "../ApplicationProps"
-const initialForm: Omit<Application, 'id'> = {
+import type { AddApplicationsPageProps, Application } from "../ApplicationProps.ts"
+type ApplicationForm = Omit<Application, 'id' | 'salary' | 'job_url' | 'notes'> & {
+    salary: string
+    job_url: string
+    notes: string
+}
+
+const initialForm: ApplicationForm = {
     company: "",
     role: "",
     status: "applied",
-    appliedDate: "",
+    applied_date: "",
     salary: "",
-    jobUrl: "",
+    job_url: "",
     notes: ""
 }
 
@@ -30,13 +36,12 @@ function AddApplication({ onAddApplications }: AddApplicationsPageProps) {
         }
 
         onAddApplications({
-            id: crypto.randomUUID(),
             company: form.company.trim(),
             role: form.role.trim(),
             status: form.status,
-            appliedDate: form.appliedDate || new Date().toISOString().split('T')[0],
+            applied_date: form.applied_date || new Date().toISOString().split('T')[0],
             salary: form.salary.trim(),
-            jobUrl: form.jobUrl.trim(),
+            job_url: form.job_url.trim(),
             notes: form.notes.trim()
         })
         navigate('/')
@@ -65,7 +70,7 @@ function AddApplication({ onAddApplications }: AddApplicationsPageProps) {
                 </label>
                 <label>
                     Applied Date
-                    <input type="date" name="appliedDate" value={form.appliedDate} onChange={handleChange} />
+                    <input type="date" name="applied_date" value={form.applied_date} onChange={handleChange} />
                 </label>
                 <label>
                     Salary
@@ -73,7 +78,7 @@ function AddApplication({ onAddApplications }: AddApplicationsPageProps) {
                 </label>
                 <label>
                     Job Url
-                    <input type="url" name="jobUrl" value={form.jobUrl} onChange={handleChange} />
+                    <input type="url" name="job_url" value={form.job_url} onChange={handleChange} />
                 </label>
                 <label>
                     Notes

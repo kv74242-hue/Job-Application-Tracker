@@ -5,17 +5,19 @@ export interface Application {
     company:string,
     role:string,
     status: ApplicationStatus,
-    appliedDate : string,
-    salary: string,
-    jobUrl : string,
-    notes: string
+    applied_date: string,
+    salary: string | null,
+    job_url: string | null,
+    notes: string | null
 }
 export interface AddApplicationsPageProps {
-    onAddApplications: (newApp: Application) => void
+    onAddApplications: (newApp: Omit<Application, 'id'>) => void
 }
 
 export interface DashboardPageProps {
     applications : Application[]
+    error : string | null
+    isLoading : boolean
 }
 
 
